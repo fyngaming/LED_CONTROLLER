@@ -1,0 +1,810 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+*, html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: url(assets/cursor.png), auto;
+    font-family: 'Titillium Web', sans-serif;
+}
+
+.layouts {
+    max-width: 476px;
+    border: 1px solid black;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 80px; /* Ruang untuk footer */
+    background-color: #f8f9fa; /* Background utama */
+}
+
+.navbar {
+    background-color: #579fff;
+    padding: 16px;
+    text-align: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar h3 {
+    font-weight: 500;
+    color: white;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+/* ======================= */
+/* PERBAIKAN UTAMA: ITEMS  */
+/* ======================= */
+
+.items {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    align-items: stretch; /* Memastikan semua item meregang sama */
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 20px;
+    background-color: white;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    border: 1px solid #eaeaea;
+    width: 100%;
+    height: 240px; /* TINGGI TETAP SAMA SEMUA */
+    min-height: 240px; /* TINGGI MINIMUM YANG SAMA */
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek hover yang konsisten */
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.12);
+    border-color: #579fff;
+}
+
+/* Container gambar dengan ukuran tetap */
+.item-image-wrapper {
+    width: 100%;
+    height: 130px; /* TINGGI FIXED untuk gambar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px solid #f0f0f0;
+}
+
+/* Gambar dengan ukuran dan proporsi seragam */
+.item-image {
+    width: 110px; /* UKURAN TETAP */
+    height: 110px; /* UKURAN TETAP */
+    object-fit: contain; /* Gambar tidak terdistorsi */
+    border-radius: 8px;
+    background-color: white;
+    padding: 8px;
+    transition: transform 0.3s ease;
+}
+
+.item:hover .item-image {
+    transform: scale(1.05);
+}
+
+/* Container tombol dengan posisi tetap di bawah */
+.item-button-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    height: 45px; /* TINGGI TETAP untuk tombol container */
+}
+
+/* Tombol dengan ukuran dan styling seragam */
+.item-submit, .led-submit {
+    background: linear-gradient(135deg, #579fff 0%, #3d8cff 100%);
+    padding: 12px 0;
+    width: 100%;
+    max-width: 200px; /* LEBAR MAKSIMUM SAMA */
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    letter-spacing: 0.5px;
+    box-shadow: 0px 3px 6px rgba(87, 159, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-title {
+    padding: 16px;
+
+}
+
+.page-title h3 {
+    text-align: center;
+    font-weight: 600;
+    font-size: x-large;
+}
+
+.leds {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 16px;
+}
+
+.led {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background-color: white;
+    box-shadow: 0px 0px 4px1px #999;
+}
+
+.led-location-text {
+    font-weight: 700;
+}
+
+.led-image {
+    width: 100px;
+    object-fit: cover;
+
+}
+
+.item-submit:hover {
+    background: linear-gradient(135deg, #3d8cff 0%, #2b7fff 100%);
+    transform: translateY(-2px);
+    box-shadow: 0px 5px 12px rgba(87, 159, 255, 0.3);
+}
+
+.item-submit:active {
+    transform: translateY(0);
+    box-shadow: 0px 2px 4px rgba(87, 159, 255, 0.2);
+}
+
+/* Efek gelombang pada tombol */
+.item-submit::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.item-submit:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+/* ======================= */
+/* FOOTER / BOTTOMBAR */
+/* ======================= */
+
+.bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #579fff;
+    width: 100%;
+    max-width: 476px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 100;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.bottombar ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    list-style-type: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.bottombar ul li {
+    flex: 1;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.bottombar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    position: relative;
+}
+
+.bottombar ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bottombar ul li a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.bottombar ul li a i {
+    display: block;
+}
+
+/* Tooltip untuk icon */
+.bottombar ul li a::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.bottombar ul li a:hover::after {
+    opacity: 1;
+}
+
+/* ======================= */
+/* RESPONSIVE ADJUSTMENTS */
+/* ======================= */
+
+@media (max-width: 480px) {
+    .items {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .item {
+        height: 220px; /* TINGGI TETAP untuk mobile */
+        min-height: 220px;
+        padding: 20px 15px;
+    }
+    
+    .item-image-wrapper {
+        height: 120px;
+        padding: 8px;
+    }
+    
+    .item-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .item-button-wrapper {
+        height: 42px;
+    }
+    
+    .item-submit {
+        padding: 11px 0;
+        max-width: 180px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+    
+    .bottombar {
+        padding: 10px 0;
+    }
+    
+    .bottombar ul li a {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+}
+
+/* ======================= */
+/* ANIMASI DAN EFEK TAMBAHAN */
+/* ======================= */
+
+/* Animasi masuk untuk item */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Delay untuk animasi berurutan */
+.item:nth-child(1) { animation-delay: 0.1s; }
+.item:nth-child(2) { animation-delay: 0.2s; }
+.item:nth-child(3) { animation-delay: 0.3s; }
+
+/* Loader untuk gambar (opsional) */
+.item-image.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ======================= */
+/* SCROLLBAR STYLING (Opsional) */
+/* ======================= */
+
+.items::-webkit-scrollbar {
+    width: 6px;
+}
+
+.items::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.items::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.items::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* ======================= */
+/* SHADOW DAN GLOW EFFECT */
+/* ======================= */
+
+.item::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #579fff, #3d8cff, #2b7fff);
+    border-radius: 18px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.item:hover::before {
+    opacity: 0.3;
+}
+
+/* Styling khusus untuk tombol LED */
+.led .item-submit {
+    background: linear-gradient(135deg, #579fff 0%, #3d8cff 100%);
+    padding: 12px 0;
+    width: 100%;
+    max-width: 180px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.led .item-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Styling untuk container LED */
+.led {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    border: 1px solid #eaeaea;
+    height: 240px;
+    transition: all 0.3s ease;
+}
+
+.led:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Animasi untuk lampu nyala/mati */
+@keyframes lampuNyala {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.led .item-image {
+    animation: none;
+    transition: transform 0.3s ease;
+}
+
+.led .item-image.nyala {
+    animation: lampuNyala 1.5s infinite;
+}
+
+.led .item-image:hover {
+    transform: scale(1.05);
+}
+
+
+/* ============================================ */
+/* CONTROL BUTTONS STYLING */
+/* ============================================ */
+
+.control-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 0 16px 32px;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.control-btn {
+    flex: 1;
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: 0.5px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button Turn On All Lights */
+.control-btn.turn-on-all {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+    color: white;
+    border: 2px solid #FF9800;
+}
+
+.control-btn.turn-on-all:hover {
+    background: linear-gradient(135deg, #F57C00 0%, #E65100 100%);
+    transform: translateY(-4px);
+    box-shadow: 0px 8px 20px rgba(255, 152, 0, 0.3);
+}
+
+.control-btn.turn-on-all:active {
+    transform: translateY(-1px);
+    box-shadow: 0px 4px 12px rgba(255, 152, 0, 0.2);
+}
+
+/* Button Reset All Lights */
+.control-btn.reset-all {
+    background: linear-gradient(135deg, #9E9E9E 0%, #757575 100%);
+    color: white;
+    border: 2px solid #9E9E9E;
+}
+
+.control-btn.reset-all:hover {
+    background: linear-gradient(135deg, #757575 0%, #616161 100%);
+    transform: translateY(-4px);
+    box-shadow: 0px 8px 20px rgba(117, 117, 117, 0.3);
+}
+
+.control-btn.reset-all:active {
+    transform: translateY(-1px);
+    box-shadow: 0px 4px 12px rgba(117, 117, 117, 0.2);
+}
+
+/* Ripple effect untuk button */
+.control-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.control-btn:focus:not(:active)::after {
+    animation: ripple 0.8s ease-out;
+}
+
+/* Animasi khusus untuk button control */
+@keyframes glowEffect {
+    0% {
+        box-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 152, 0, 0.8), 
+                    0 0 30px rgba(255, 152, 0, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+    }
+}
+
+@keyframes shakeEffect {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Pulse animation untuk button Turn On All */
+@keyframes pulseOn {
+    0% {
+        transform: scale(1);
+        box-shadow: 0px 4px 12px rgba(255, 152, 0, 0.3);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0px 8px 20px rgba(255, 152, 0, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0px 4px 12px rgba(255, 152, 0, 0.3);
+    }
+}
+
+/* Pulse animation untuk button Reset All */
+@keyframes pulseOff {
+    0% {
+        transform: scale(1);
+        box-shadow: 0px 4px 12px rgba(117, 117, 117, 0.3);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0px 8px 20px rgba(117, 117, 117, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0px 4px 12px rgba(117, 117, 117, 0.3);
+    }
+}
+
+/* Tambahkan animasi pulse saat hover */
+.control-btn.turn-on-all:hover {
+    animation: pulseOn 2s infinite;
+}
+
+.control-btn.reset-all:hover {
+    animation: pulseOff 2s infinite;
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 480px) {
+    .control-buttons {
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 12px 24px;
+    }
+    
+    .control-btn {
+        height: 55px;
+        font-size: 15px;
+    }
+}
+
+/* Ikon di dalam button */
+.control-btn::before {
+    font-size: 18px;
+}
+
+/* Loading animation */
+@keyframes loadingSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.control-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: loadingSpin 1s linear infinite;
+    opacity: 1;
+    background: none;
+    transform: translate(-50%, -50%);
+}
+
+/* ============================================ */
+/* STYLING TOMBOL LAMPU INDIVIDUAL */
+/* ============================================ */
+
+/* Tombol lampu MERAH */
+#led-merah {
+    background: linear-gradient(135deg, #579fff 0%, #3d8cff 100%) !important;
+    transition: all 0.3s ease !important;
+}
+
+#led-merah:hover {
+    background: linear-gradient(135deg, #3d8cff 0%, #2b7fff 100%) !important;
+}
+
+/* Ketika lampu MERAH ON */
+#led-merah[data-status="on"],
+#led-merah.on {
+    background: linear-gradient(135deg, #ff5757 0%, #ff3d3d 100%) !important;
+    box-shadow: 0px 5px 15px rgba(255, 87, 87, 0.4) !important;
+}
+
+/* Tombol lampu KUNING */
+#led-kuning {
+    background: linear-gradient(135deg, #579fff 0%, #3d8cff 100%) !important;
+    transition: all 0.3s ease !important;
+}
+
+#led-kuning:hover {
+    background: linear-gradient(135deg, #3d8cff 0%, #2b7fff 100%) !important;
+}
+
+/* Ketika lampu KUNING ON */
+#led-kuning[data-status="on"],
+#led-kuning.on {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%) !important;
+    box-shadow: 0px 5px 15px rgba(255, 193, 7, 0.4) !important;
+}
+
+/* Tombol lampu HIJAU */
+#led-hijau {
+    background: linear-gradient(135deg, #579fff 0%, #3d8cff 100%) !important;
+    transition: all 0.3s ease !important;
+}
+
+#led-hijau:hover {
+    background: linear-gradient(135deg, #3d8cff 0%, #2b7fff 100%) !important;
+}
+
+/* Ketika lampu HIJAU ON */
+#led-hijau[data-status="on"],
+#led-hijau.on {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%) !important;
+    box-shadow: 0px 5px 15px rgba(76, 175, 80, 0.4) !important;
+}
+
+/* Tombol lampu MERAH KE-2 */
+#led-merah-ke2 {
+    background: linear-gradient(135deg, #579fff 0%, #3d8cff 100%) !important;
+    transition: all 0.3s ease !important;
+}
+
+#led-merah-ke2:hover {
+    background: linear-gradient(135deg, #3d8cff 0%, #2b7fff 100%) !important;
+}
+
+/* Ketika lampu MERAH KE-2 ON */
+#led-merah-ke2[data-status="on"],
+#led-merah-ke2.on {
+    background: linear-gradient(135deg, #ff4081 0%, #f50057 100%) !important;
+    box-shadow: 0px 5px 15px rgba(255, 64, 129, 0.4) !important;
+}
+
+/* Class umum untuk semua tombol lampu */
+.led-button {
+    padding: 12px 0 !important;
+    width: 100% !important;
+    max-width: 180px !important;
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    text-align: center !important;
+    margin-top: 8px !important;
+    display: block !important;
+    letter-spacing: 0.5px !important;
+}
+/* Animasi untuk button control */
+@keyframes pulseSuccess {
+    0% {
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+    }
+}
+
+@keyframes pulseWarning {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 152, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 152, 0, 0);
+    }
+}
+
+/* Tambahkan animasi untuk button control saat hover */
+.control-btn.turn-on-all:hover {
+    animation: pulseSuccess 2s infinite;
+}
+
+.control-btn.reset-all:hover {
+    animation: pulseWarning 2s infinite;
+}
